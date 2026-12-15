@@ -11,6 +11,7 @@ length distributions and the relationship between petal length and petal width.
 - Calculate and interpret descriptive statistics.
 - Measure the correlation between petal length and petal width.
 - Visualize distributions and linear relationships.
+- Compare species using pairwise t-tests and one-way ANOVA.
 
 ## Dataset
 
@@ -82,6 +83,32 @@ relationship. A value near 1 indicates a strong positive relationship.
 Across all species, petal length and petal width have a strong positive
 correlation. Within each species, the correlation is weaker and varies; the
 strong overall result is influenced by the difference in sizes between species.
+
+### Problem 3: Comparing species with t-tests and ANOVA
+
+Independent-samples t-tests compare each pair of species in petal length and
+petal width at `alpha = 0.05`. All six pairwise tests reject the null hypothesis:
+setosa, versicolor, and virginica differ from one another in both measurements.
+The mean measurements illustrate the differences:
+
+| Species | Mean petal length (cm) | Mean petal width (cm) |
+| --- | --- | --- |
+| setosa | 1.46 | 0.25 |
+| versicolor | 4.26 | 1.33 |
+| virginica | 5.55 | 2.03 |
+
+One-way ANOVA tests whether at least one species mean differs:
+
+- Petal length: **F = 1180.161**, **p = 2.86e-91**
+- Petal width: **F = 960.007**, **p = 4.17e-85**
+
+Both ANOVA tests reject the null hypothesis. ANOVA identifies that at least one
+species mean differs, while the pairwise t-tests identify which species pairs
+are different.
+
+With three t-tests at `alpha = 0.05`, the family-wise error rate is approximately
+**0.143**, rather than 0.05. ANOVA compares all three groups in one test and
+keeps the significance level at 5% for this overall comparison.
 
 ## Repository files
 
