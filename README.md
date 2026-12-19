@@ -131,6 +131,14 @@ With three t-tests at `alpha = 0.05`, the family-wise error rate is approximatel
 **0.143**, rather than 0.05. ANOVA compares all three groups in one test and
 keeps the significance level at 5% for this overall comparison.
 
+The pairwise tests suggest that all three species pairs differ, but the exact
+increase in false-positive risk depends on how the comparisons are related.
+ANOVA answers the overall question first: here, it shows evidence of differences
+in both petal length and petal width, while the pairwise t-tests show which pairs
+appear to differ.
+
+Reference: [One-way analysis of variance](https://en.wikipedia.org/wiki/One-way_analysis_of_variance)
+
 ## Repository files
 
 - `problems.ipynb` — analysis, plots, calculations, and interpretations
