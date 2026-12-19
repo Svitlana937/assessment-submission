@@ -62,13 +62,21 @@ For petal length across the full dataset:
 
 - Mean: approximately 3.758 cm
 - Standard deviation: approximately 1.765 cm
-- Setosa mean: 1.462 cm
-- Versicolor mean: 4.260 cm
-- Virginica mean: 5.552 cm
 
 Setosa has the smallest, least variable petal lengths, while virginica has the
 largest average petal length. These differences provide a clear starting point
 for separating the species using petal measurements.
+
+| Species | Count | Mean (cm) | Standard deviation (cm) | Minimum (cm) | Maximum (cm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| setosa | 50 | 1.462 | 0.174 | 1.0 | 1.9 |
+| versicolor | 50 | 4.260 | 0.470 | 3.0 | 5.1 |
+| virginica | 50 | 5.552 | 0.552 | 4.5 | 6.9 |
+
+The overall histogram has two peaks because it combines three differently sized
+groups. Its normal curve is therefore a poor fit for the mixed dataset. The
+within-species histograms are more bell-shaped and provide a better normal
+approximation.
 
 ### Problem 2: Correlation between petal length and petal width
 
@@ -76,13 +84,17 @@ Pearson's correlation coefficient measures the strength and direction of a linea
 relationship. A value near 1 indicates a strong positive relationship.
 
 - All flowers: **r = 0.963**
-- Setosa: **r = 0.332**
-- Versicolor: **r = 0.787**
-- Virginica: **r = 0.322**
+- All flowers p-value: **4.675e-86**
 
 Across all species, petal length and petal width have a strong positive
 correlation. Within each species, the correlation is weaker and varies; the
 strong overall result is influenced by the difference in sizes between species.
+
+| Species | r | p-value |
+| --- | ---: | ---: |
+| setosa | 0.332 | 0.01864 |
+| versicolor | 0.787 | 1.272e-11 |
+| virginica | 0.322 | 0.02254 |
 
 ### Problem 3: Comparing species with t-tests and ANOVA
 
@@ -96,6 +108,15 @@ The mean measurements illustrate the differences:
 | setosa | 1.46 | 0.25 |
 | versicolor | 4.26 | 1.33 |
 | virginica | 5.55 | 2.03 |
+
+| Measurement | Species pair | t statistic | p-value | Reject H0? |
+| --- | --- | ---: | ---: | --- |
+| Petal length | setosa vs versicolor | -39.493 | 5.405e-62 | Yes |
+| Petal length | setosa vs virginica | -49.986 | 1.505e-71 | Yes |
+| Petal length | versicolor vs virginica | -12.604 | 3.179e-22 | Yes |
+| Petal width | setosa vs versicolor | -34.080 | 3.831e-56 | Yes |
+| Petal width | setosa vs virginica | -42.786 | 3.230e-65 | Yes |
+| Petal width | versicolor vs virginica | -14.625 | 2.230e-26 | Yes |
 
 One-way ANOVA tests whether at least one species mean differs:
 
